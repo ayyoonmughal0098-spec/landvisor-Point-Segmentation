@@ -1,0 +1,30 @@
+project:
+  name: "Landvisor Point-Supervised Remote Sensing Segmentation (LoveDA)"
+  seed: 42
+
+data:
+  train_root: "data/raw/train"
+  val_root: "data/raw/val"
+  domains: ["Urban", "Rural"]
+  image_size: 128
+  num_classes: 8
+  max_train_samples: 160
+  max_val_samples: 40
+
+model:
+  encoder_name: "mobilenet_v2"
+  encoder_weights: "imagenet"
+
+training:
+  batch_size: 4
+  epochs: 5
+  learning_rate: 0.001
+  weight_decay: 0.0001
+
+experiments:
+  point_ratios: [0.001, 0.01, 0.10]
+
+outputs:
+  figures_dir: "outputs/figures"
+  checkpoints_dir: "outputs/checkpoints"
+  logs_dir: "outputs/logs"
